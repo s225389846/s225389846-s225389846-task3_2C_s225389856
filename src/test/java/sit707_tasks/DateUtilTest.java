@@ -130,4 +130,41 @@ public class DateUtilTest {
 	    date.increment();
 	    Assert.assertEquals(30, date.getDay());
 	}
+	
+	@Test
+	public void testIncrement7Days() {
+	    DateUtil date = new DateUtil(1, 1, 2024);
+
+	    System.out.println("Before incrementing 7 days: " + date);
+
+	    date.incrementDays(7);
+
+	    System.out.println("After incrementing 7 days: " + date);
+
+	    Assert.assertEquals(8, date.getDay());
+	    Assert.assertEquals(1, date.getMonth());
+	}
+
+	@Test
+	public void testIncrementAcrossMonth() {
+	    DateUtil date = new DateUtil(28, 1, 2024);
+
+	    System.out.println("Before increment across month: " + date);
+
+	    date.incrementDays(5);
+
+	    System.out.println("After increment across month: " + date);
+
+	    Assert.assertEquals(2, date.getMonth());
+	}
+
+	@Test(expected = RuntimeException.class)
+	public void testInvalidNegativeIncrement() {
+	    DateUtil date = new DateUtil(1, 1, 2024);
+
+	    System.out.println("Testing invalid negative increment: " + date);
+
+	    date.incrementDays(-1);
+	}
 }
+

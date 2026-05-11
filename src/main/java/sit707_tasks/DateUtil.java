@@ -106,4 +106,24 @@ public class DateUtil {
 		return day + " " + MONTHS[month - 1] + " " + year;
 	}
 	
+	
+	public void incrementDays(int days) {
+	    if (days < 0) {
+	        throw new RuntimeException("Invalid increment days");
+	    }
+
+	    for (int i = 0; i < days; i++) {
+	        increment();
+	    }
+	}
+
+	public void decrementDays(int days) {
+	    if (days < 0) {
+	        throw new RuntimeException("Invalid decrement days");
+	    }
+
+	    for (int i = 0; i < days; i++) {
+	        decrement();
+	    }
+	}
 }
